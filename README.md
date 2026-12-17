@@ -302,7 +302,7 @@ two never fight over the helper. Set `TOSSLING_FROM_SOURCE=1` to run the source 
 `cli/` is the `tossling` command (Python from macOS), `mac/Tossling` the helper, `mac/TosslingFinder` the Finder
 extension. The protocol is described in
 [PROTOCOL.md](https://github.com/tossling/tossling-server/blob/main/docs/PROTOCOL.md) in the server repository.
-`mac/Tossling/vectors.json` is a copy of its `docs/vectors.json`, the same file tossling-mobile tests against, and
+`mac/Tossling/vectors.json` is a copy of its `docs/vectors.json`, the same file tossling-protocol tests against, and
 `make selftest` checks the Mac code with it. CLI tests run on a temporary `HOME` and never touch the running helper.
 
 ### The Windows and Linux app
@@ -311,7 +311,8 @@ extension. The protocol is described in
 ARM, the `.deb` packages and the `tar.gz` archives in the "Windows and Linux" workflow. `make publish` adds them to the
 release and updates the Windows and Linux feeds.
 
-The protocol module comes from tossling-mobile, a git submodule in `jvm/external/tossling-mobile`.
+The protocol module comes from [tossling-protocol](https://github.com/Tossling/tossling-protocol), a git submodule in
+`jvm/external/tossling-protocol`, and is built with the versions from `jvm/gradle/libs.versions.toml`.
 
 ```bash
 git submodule update --init
@@ -320,7 +321,7 @@ cd jvm
 ./gradlew :app:test          # the live test runs only when TOSSLING_IT_INVITE points at a local server and invite
 ```
 
-To work on the protocol and the app together, put `tossling.mobile=../../tossling-mobile` into `jvm/local.properties`.
+To work on the protocol and the app together, put `tossling.protocol=../../tossling-protocol` into `jvm/local.properties`.
 
 ## Code signing policy
 

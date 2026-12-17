@@ -1,3 +1,3 @@
-[submodule "jvm/external/tossling-mobile"]
-	path = jvm/external/tossling-mobile
-	url = https://github.com/Tossling/tossling-mobile.git
+[submodule "jvm/external/tossling-protocol"]
+	path = jvm/external/tossling-protocol
+	url = https://github.com/Tossling/tossling-protocol.git

@@ -15,7 +15,7 @@ plugins {
 }
 
 val local = Properties().apply { file("local.properties").takeIf { it.isFile }?.reader()?.use(::load) }
-val mobile = file(local.getProperty("tossling.mobile") ?: "external/tossling-mobile")
+val protocol = file(local.getProperty("tossling.protocol") ?: "external/tossling-protocol")
 
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
@@ -23,12 +23,8 @@ dependencyResolutionManagement {
         mavenCentral()
         google()
     }
-    versionCatalogs {
-        create("libs") { from(files(mobile.resolve("gradle/libs.versions.toml"))) }
-        create("desktopLibs") { from(files("gradle/desktop.versions.toml")) }
-    }
 }
 
 include(":protocol")
-project(":protocol").projectDir = mobile.resolve("modules/common/protocol")
+project(":protocol").projectDir = protocol.resolve("kotlin")
 include(":app")

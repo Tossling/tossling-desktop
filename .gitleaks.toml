@@ -2,5 +2,5 @@
 useDefault = true
 
 [allowlist]
-description = "Crypto test vectors shared with tossling-mobile"
+description = "Crypto test vectors shared with tossling-protocol"
 paths = ['''mac/(Tossy|Tossling)/vectors\.json''']
