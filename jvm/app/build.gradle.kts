@@ -4,7 +4,7 @@ plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
-    alias(desktopLibs.plugins.compose)
+    alias(libs.plugins.compose)
 }
 
 val appVersion = rootDir.resolve("../VERSION").readText().trim()
@@ -17,12 +17,12 @@ dependencies {
     implementation(project(":protocol"))
     implementation(compose.desktop.currentOs)
     implementation(compose.material3)
-    implementation(desktopLibs.kotlinx.coroutines.swing)
-    implementation(desktopLibs.dbus.java.core)
-    implementation(desktopLibs.dbus.java.unixsocket)
-    implementation(desktopLibs.flatlaf)
-    implementation(desktopLibs.jna.platform)
-    implementation(desktopLibs.zxing.core)
+    implementation(libs.kotlinx.coroutines.swing)
+    implementation(libs.dbus.java.core)
+    implementation(libs.dbus.java.unixsocket)
+    implementation(libs.flatlaf)
+    implementation(libs.jna.platform)
+    implementation(libs.zxing.core)
 
     testImplementation(libs.junit)
 }
