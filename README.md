@@ -28,10 +28,11 @@ Copy on one computer and paste on another or on the phone. Files up to 500 MB go
 relays ciphertext.
 
 This repository holds the desktop apps. On macOS it is a menu bar helper (`Tossling.app`) with the `tossling` command and
-a Finder extension. On Windows and Linux it is a tray app, see [Windows and Linux](#windows-and-linux). The Android app
-lives in [tossling/tossling-mobile](https://github.com/tossling/tossling-mobile) and the server in
-[tossling/tossling-server](https://github.com/tossling/tossling-server). The iOS app lives in the same mobile repository and is on
-the [App Store](https://apps.apple.com/app/id6820647520).
+a Finder extension. On Windows and Linux it is a tray app, see [Windows and Linux](#windows-and-linux). The server lives
+in [tossling/tossling-server](https://github.com/tossling/tossling-server). The Android and iOS apps are on
+[Google Play](https://play.google.com/store/apps/details?id=com.kopylovis.tossling) and the
+[App Store](https://apps.apple.com/app/id6820647520); their builds, issues and security reports are in
+[tossling/tossling-mobile-releases](https://github.com/Tossling/tossling-mobile-releases).
 
 To see the phone side before setting anything up, install the phone app and tap Try without a computer, or open
 [tossling-demo.monoroh.com/demo](https://tossling-demo.monoroh.com/demo). A demo computer shares a room with the phone
