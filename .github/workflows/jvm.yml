@@ -12,6 +12,7 @@ on:
 permissions:
   contents: read
 
+# One run makes about 400 MB of installers. scripts/publish.py takes them right after a build, so two days are enough.
 jobs:
   test:
     runs-on: ubuntu-22.04
@@ -38,11 +39,13 @@ jobs:
           path: jvm/app/build/release/tossling_*.deb
           archive: false
           if-no-files-found: error
+          retention-days: 2
       - uses: actions/upload-artifact@v7
         with:
           path: jvm/app/build/release/Tossling-*-linux-x64.tar.gz
           archive: false
           if-no-files-found: error
+          retention-days: 2
 
   linux-arm64:
     runs-on: ubuntu-22.04-arm
@@ -69,11 +72,13 @@ jobs:
           path: jvm/app/build/release/tossling_*_arm64.deb
           archive: false
           if-no-files-found: error
+          retention-days: 2
       - uses: actions/upload-artifact@v7
         with:
           path: jvm/app/build/release/Tossling-*-linux-arm64.tar.gz
           archive: false
           if-no-files-found: error
+          retention-days: 2
 
   windows:
     strategy:
@@ -108,6 +113,7 @@ jobs:
           path: jvm/app/build/release/Tossling-*.msi
           archive: false
           if-no-files-found: error
+          retention-days: 2
       - if: env.SIGN == 'true'
         run: |
           mkdir -p app/build/unsigned
@@ -119,6 +125,7 @@ jobs:
           path: jvm/app/build/unsigned/Tossling-*-unsigned.msi
           archive: false
           if-no-files-found: error
+          retention-days: 2
       - if: env.SIGN == 'true'
         uses: signpath/github-action-submit-signing-request@v3
         with:
@@ -139,3 +146,4 @@ jobs:
           path: jvm/app/build/release/Tossling-*.msi
           archive: false
           if-no-files-found: error
+          retention-days: 2
